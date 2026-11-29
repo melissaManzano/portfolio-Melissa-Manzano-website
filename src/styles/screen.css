@@ -219,7 +219,7 @@ html:not(.js) .project + .project { margin-top: 3em; }
 }
 .shot a { display: block; transition: transform var(--dur-micro) var(--ease-out); }
 .shot a:hover { transform: translateY(-2px); }
-.shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--color-rule); }
+.shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--color-paper-2); border: 1px solid var(--color-rule); }
 .shot span { display: block; margin-top: 0.3em; font-size: 0.875em; color: var(--color-ink-2); }
 .shot--empty {
   display: grid;

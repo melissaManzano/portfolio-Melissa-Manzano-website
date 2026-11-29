@@ -28,14 +28,34 @@ export default {
       nombre: 'VR-Circuit',
       materia: 'Certamen InnovaTecNM 2026, categoría Industria Eléctrica y Electrónica. Finalista nacional.',
       periodo: '27 de mayo al 27 de noviembre de 2026',
-      rol: pendiente('Tu rol en el equipo y lo que desarrollaste tú'),
+      rol: 'Investigación y fundamentación del proyecto. En el desarrollo, implementación de los componentes básicos.',
       descripcion:
         'Investigación, fundamentación y desarrollo de una aplicación web en realidad virtual para enseñar y practicar circuitos electrónicos básicos e intermedios. Incluye un salón de clases virtual, un escenario en realidad aumentada, detección de errores con alertas, un catálogo de componentes (de resistencias y LED hasta Arduino UNO y ESP32) y Yarbiz, un asistente de inteligencia artificial que responde dudas por teclado o voz en tiempo real.',
-      tecnologias: [],
+      tecnologias: [
+        'Three.js',
+        'WebXR (realidad virtual y aumentada)',
+        'JavaScript',
+        'Web Speech API (voz del asistente)',
+        'Vercel',
+      ],
       evidencias: [
-        { tipo: 'imagen', titulo: 'Salón de clases virtual', src: null },
-        { tipo: 'imagen', titulo: 'Escenario en realidad aumentada', src: null },
-        { tipo: 'video', titulo: 'Demostración del asistente Yarbiz', src: null },
+        {
+          tipo: 'imagen',
+          titulo: 'La plataforma en las etapas local, regional y nacional',
+          src: 'evidencias/vr-circuit/evolucion-plataforma.jpg',
+          alt: 'Tres capturas de VR-Circuit: en la etapa local, un protoboard con LED en un salón virtual; en la regional se suman multímetros de corriente y voltaje; en la nacional, un editor de código de Arduino, el modo de edición de componentes y el asistente Yarbiz',
+        },
+        {
+          tipo: 'imagen',
+          titulo: 'El equipo en las tres etapas de InnovaTecNM 2026',
+          src: 'evidencias/vr-circuit/equipo-etapas.jpg',
+          alt: 'El equipo de VR-Circuit en el Tecnológico de Pachuca, con el pase al nacional de la Región 5 y en su stand de la etapa nacional con los visores de realidad virtual',
+        },
+        {
+          tipo: 'enlace',
+          titulo: 'Plataforma web (se usa con un visor de realidad virtual)',
+          src: 'https://vr-circuit-uri.vercel.app/',
+        },
       ],
     },
     {
