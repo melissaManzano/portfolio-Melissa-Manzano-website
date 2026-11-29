@@ -166,6 +166,30 @@ export default {
       ],
     },
     {
+      id: 'agente-documental',
+      nombre: 'Archivo TIC IA: agente documental',
+      materia: 'Inteligencia Artificial aplicada a las TIC, práctica 2.3.',
+      periodo: 'Octubre de 2026',
+      rol: 'Proyecto individual: diseño, desarrollo y publicación.',
+      descripcion:
+        'Continuación del agente investigador: en lugar de buscar en internet, responde a partir de documentos propios guardados en una carpeta autorizada de Google Drive. Sincroniza e indexa los archivos con búsqueda semántica (RAG), genera un resumen y preguntas sugeridas de cada documento, rechaza las preguntas ajenas a ellos y cita las fuentes de cada respuesta.',
+      tecnologias: [
+        'Python',
+        'FastAPI',
+        'API de OpenAI (Responses API, Vector Stores y File Search)',
+        'Google Drive API con OAuth',
+        'Vercel',
+      ],
+      evidencias: [
+        {
+          tipo: 'imagen',
+          titulo: 'Base documental y consulta al agente',
+          src: 'evidencias/agente-documental/inicio.jpg',
+          alt: 'Archivo TIC IA con el panel de base documental de Google Drive y el formulario para consultar al agente con búsqueda RAG',
+        },
+      ],
+    },
+    {
       id: 'webapp-automatizacion-ia',
       nombre: 'Web app para automatización con IA',
       materia: 'Inteligencia Artificial aplicada a las TIC, práctica 3.4.',
