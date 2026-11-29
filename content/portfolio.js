@@ -43,7 +43,7 @@ export default {
       nombre: 'Med Metry',
       materia: 'Certamen InnovaTecNM 2025, etapa local, categoría Tecnologías para la Salud.',
       periodo: '27 de mayo de 2025',
-      rol: pendiente('Tu rol en el equipo y lo que desarrollaste tú'),
+      rol: 'Diseño del maquetado, fundamentación, investigación y desarrollo.',
       descripcion:
         'Aplicación móvil multiplataforma con dos versiones, una para pacientes y otra para médicos. Incluye un calendario con recordatorios, una calculadora de dosis de medicamentos para el médico, una base de datos de medicamentos con las operaciones de cada uno e inicio de sesión validado.',
       tecnologias: ['Moqups (maquetado de la interfaz)', 'MySQL', 'MySQL Workbench'],
@@ -59,11 +59,6 @@ export default {
           titulo: 'Maquetado: versión para pacientes',
           src: 'evidencias/med-metry/version-paciente.png',
           alt: 'Cuatro pantallas de Med Metry para pacientes: inicio de sesión, inicio, calendario de citas y recordatorios',
-        },
-        {
-          tipo: 'enlace',
-          titulo: 'Maquetado completo en Moqups (17 pantallas)',
-          src: 'https://app.moqups.com/1R5j7lmaSjAU4Cd2RpJS2plxLDvFnLu5/view/page/ad64222d5',
         },
       ],
     },
