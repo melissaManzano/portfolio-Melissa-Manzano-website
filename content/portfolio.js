@@ -52,11 +52,6 @@ export default {
           src: 'evidencias/vr-circuit/equipo-etapas.jpg',
           alt: 'El equipo de VR-Circuit en el Tecnológico de Pachuca, con el pase al nacional de la Región 5 y en su stand de la etapa nacional con los visores de realidad virtual',
         },
-        {
-          tipo: 'enlace',
-          titulo: 'Plataforma web (se usa con un visor de realidad virtual)',
-          src: 'https://vr-circuit-uri.vercel.app/',
-        },
       ],
     },
     {
