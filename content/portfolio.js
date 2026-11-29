@@ -35,6 +35,7 @@ export default {
         'Three.js',
         'WebXR (realidad virtual y aumentada)',
         'JavaScript',
+        'API de Gemini (inteligencia artificial del asistente Yarbiz)',
         'Web Speech API (voz del asistente)',
         'Vercel',
       ],
