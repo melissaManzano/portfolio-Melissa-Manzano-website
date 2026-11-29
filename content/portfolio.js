@@ -46,7 +46,15 @@ export default {
       rol: 'Diseño del maquetado, fundamentación, investigación y desarrollo.',
       descripcion:
         'Aplicación móvil multiplataforma con dos versiones, una para pacientes y otra para médicos. Incluye un calendario con recordatorios, una calculadora de dosis de medicamentos para el médico, una base de datos de medicamentos con las operaciones de cada uno e inicio de sesión validado.',
-      tecnologias: ['Moqups (maquetado de la interfaz)', 'MySQL', 'MySQL Workbench'],
+      tecnologias: [
+        'Flutter',
+        'Dart',
+        'Firebase (Authentication, Firestore, Storage)',
+        'Riverpod',
+        'go_router',
+        'Moqups (maquetado de la interfaz)',
+        'MySQL Workbench (modelo de datos)',
+      ],
       evidencias: [
         {
           tipo: 'imagen',
