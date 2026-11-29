@@ -46,11 +46,25 @@ export default {
       rol: pendiente('Tu rol en el equipo y lo que desarrollaste tú'),
       descripcion:
         'Aplicación móvil multiplataforma con dos versiones, una para pacientes y otra para médicos. Incluye un calendario con recordatorios, una calculadora de dosis de medicamentos para el médico, una base de datos de medicamentos con las operaciones de cada uno e inicio de sesión validado.',
-      tecnologias: [],
+      tecnologias: ['Moqups (maquetado de la interfaz)', 'MySQL', 'MySQL Workbench'],
       evidencias: [
-        { tipo: 'imagen', titulo: 'Versión para pacientes', src: null },
-        { tipo: 'imagen', titulo: 'Versión para médicos', src: null },
-        { tipo: 'enlace', titulo: 'Repositorio', src: null },
+        {
+          tipo: 'imagen',
+          titulo: 'Maquetado: versión para médicos',
+          src: 'evidencias/med-metry/version-medico.png',
+          alt: 'Cuatro pantallas de Med Metry para médicos: inicio de sesión, inicio, calculadora de dosis y perfil',
+        },
+        {
+          tipo: 'imagen',
+          titulo: 'Maquetado: versión para pacientes',
+          src: 'evidencias/med-metry/version-paciente.png',
+          alt: 'Cuatro pantallas de Med Metry para pacientes: inicio de sesión, inicio, calendario de citas y recordatorios',
+        },
+        {
+          tipo: 'enlace',
+          titulo: 'Maquetado completo en Moqups (17 pantallas)',
+          src: 'https://app.moqups.com/1R5j7lmaSjAU4Cd2RpJS2plxLDvFnLu5/view/page/ad64222d5',
+        },
       ],
     },
     {
