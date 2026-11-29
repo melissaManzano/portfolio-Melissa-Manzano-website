@@ -115,6 +115,8 @@ export default {
           src: 'evidencias/laboratorio-vr/clasificacion.png',
           alt: 'Recipiente de cubos iluminado en verde con el contador en 1 de 5 tras recibir una figura correcta',
         },
+        { tipo: 'enlace', titulo: 'Sitio publicado (la experiencia completa requiere Meta Quest 3)', src: 'https://melissamanzano.github.io/interaccion-vr-lab/' },
+        { tipo: 'enlace', titulo: 'Código en GitHub', src: 'https://github.com/melissaManzano/interaccion-vr-lab' },
       ],
     },
     {
@@ -139,6 +141,8 @@ export default {
           src: 'evidencias/stereovision-studio/imagen-sbs.jpg',
           alt: 'Imagen estereoscópica dividida en vista del ojo izquierdo y del derecho, con ajustes de desplazamiento, alineación, escala y corrección de lente Cardboard',
         },
+        { tipo: 'enlace', titulo: 'Sitio publicado', src: 'https://melissamanzano.github.io/StereoVision-Studio-3D/' },
+        { tipo: 'enlace', titulo: 'Código en GitHub', src: 'https://github.com/melissaManzano/StereoVision-Studio-3D' },
       ],
     },
     {
@@ -157,6 +161,8 @@ export default {
           src: 'evidencias/agente-investigador/inicio.jpg',
           alt: 'Agente Investigador con un campo para escribir la pregunta, ejemplos sugeridos y el botón Iniciar investigación',
         },
+        { tipo: 'enlace', titulo: 'Sitio publicado', src: 'https://agente-investigador-tic-melissa-2301.vercel.app/' },
+        { tipo: 'enlace', titulo: 'Código en GitHub', src: 'https://github.com/melissaManzano/-agente-investigador-tic' },
       ],
     },
     {
@@ -181,6 +187,8 @@ export default {
           src: 'evidencias/agente-documental/inicio.jpg',
           alt: 'Archivo TIC IA con el panel de base documental de Google Drive y el formulario para consultar al agente con búsqueda RAG',
         },
+        { tipo: 'enlace', titulo: 'Sitio publicado', src: 'https://agente-documental-tic-nine.vercel.app/' },
+        { tipo: 'enlace', titulo: 'Código en GitHub', src: 'https://github.com/melissaManzano/agente-documental-tic' },
       ],
     },
     {
@@ -199,6 +207,8 @@ export default {
           src: 'evidencias/webapp-automatizacion-ia/formulario.jpg',
           alt: 'Formulario Nueva consulta con tema, nivel, pregunta y la elección entre integración con el nodo OpenAI o con petición HTTP',
         },
+        { tipo: 'enlace', titulo: 'Sitio publicado', src: 'https://melissamanzano.github.io/webapp-automatizacion-ia/' },
+        { tipo: 'enlace', titulo: 'Código en GitHub', src: 'https://github.com/melissaManzano/webapp-automatizacion-ia' },
       ],
     },
     {
