@@ -79,6 +79,39 @@ addEventListener('keydown', (event) => {
 
 // ── Visor de imágenes ─────────────────────────────────────────────────────
 
+// ── Rueda del mouse en el monitor 3D ──────────────────────────────────────
+// Dentro de una escena 3D algunos navegadores no desplazan el contenido con la
+// rueda, y sobre la pared o el marco no hay nada que desplazar. Aquí la rueda
+// siempre mueve el contenido de la pantalla.
+
+const canScroll = (el, dy) =>
+  /(auto|scroll)/.test(getComputedStyle(el).overflowY) &&
+  el.scrollHeight > el.clientHeight + 1 &&
+  (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0);
+
+function wheelTarget(start, dy) {
+  for (let node = start; node && node !== screen; node = node.parentElement) {
+    if (canScroll(node, dy)) return node;
+  }
+  const panel = screen.querySelector('.panel.is-active');
+  const candidates = [panel?.querySelector('[data-scroll]'), panel, panels];
+  return candidates.find((node) => node && canScroll(node, dy)) ?? null;
+}
+
+addEventListener(
+  'wheel',
+  (event) => {
+    if (!root.classList.contains('stage-ready') || event.ctrlKey || document.querySelector('dialog[open]')) return;
+    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+    const dy = event.deltaY * unit;
+    if (!dy) return;
+    const target = wheelTarget(screen.contains(event.target) ? event.target : null, dy);
+    event.preventDefault();
+    if (target) target.scrollTop += dy;
+  },
+  { passive: false },
+);
+
 const viewer = document.getElementById('viewer');
 screen.addEventListener('click', (event) => {
   const link = event.target.closest('[data-viewer]');

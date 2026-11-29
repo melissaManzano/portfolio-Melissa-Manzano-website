@@ -1,6 +1,23 @@
 // Convierte content/portfolio.js en HTML al construir el sitio.
 // Así todo el contenido existe sin JavaScript y los buscadores pueden leerlo.
 
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+// Agrega a los archivos propios (CV, capturas) una huella de su contenido: cuando
+// reemplazas un archivo con el mismo nombre, el enlace cambia y el navegador
+// descarga la versión nueva en lugar de mostrar la que tenía guardada.
+const asset = (url) => {
+  if (!url || /^[a-z]+:/i.test(url)) return url;
+  try {
+    const hash = createHash('sha1').update(readFileSync(path.resolve('public', url))).digest('hex').slice(0, 8);
+    return `${url}?v=${hash}`;
+  } catch {
+    return url;
+  }
+};
+
 const esc = (value) =>
   String(value)
     .replaceAll('&', '&amp;')
@@ -24,8 +41,8 @@ function evidenceImage(item) {
     return `<li class="shot shot--empty"><span>${esc(item.titulo)}</span><span class="fill">Imagen pendiente</span></li>`;
   }
   return `<li class="shot">
-    <a href="${esc(item.src)}" data-viewer data-caption="${esc(item.titulo)}">
-      <img src="${esc(item.src)}" alt="${esc(item.alt ?? item.titulo)}" loading="lazy">
+    <a href="${esc(asset(item.src))}" data-viewer data-caption="${esc(item.titulo)}">
+      <img src="${esc(asset(item.src))}" alt="${esc(item.alt ?? item.titulo)}" loading="lazy">
     </a>
     <span>${esc(item.titulo)}</span>
   </li>`;
@@ -38,11 +55,11 @@ function evidenceRow(item) {
   }
   if (item.tipo === 'video') {
     return `<tr><td>${label}</td><td colspan="2">${esc(item.titulo)}
-      <video src="${esc(item.src)}" controls preload="metadata"></video></td></tr>`;
+      <video src="${esc(asset(item.src))}" controls preload="metadata"></video></td></tr>`;
   }
   const action = item.tipo === 'pdf' ? 'Abrir PDF' : 'Abrir enlace';
   return `<tr><td>${label}</td><td>${esc(item.titulo)}</td>
-    <td><a href="${esc(item.src)}" target="_blank" rel="noopener">${action}</a></td></tr>`;
+    <td><a href="${esc(asset(item.src))}" target="_blank" rel="noopener">${action}</a></td></tr>`;
 }
 
 function renderEvidence(items) {
@@ -125,7 +142,7 @@ function renderProjects({ proyectos }) {
 function renderContact({ contacto }) {
   const rows = contacto.medios.map((item) => {
     const value = item.url
-      ? `<a href="${esc(item.url)}"${linkAttrs(item.url)}>${text(item.texto)}</a>`
+      ? `<a href="${esc(asset(item.url))}"${linkAttrs(item.url)}>${text(item.texto)}</a>`
       : text(item.texto);
     return `<div><dt>${esc(item.nombre)}</dt><dd>${value}</dd></div>`;
   });

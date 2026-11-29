@@ -27,7 +27,7 @@ Todo el contenido está en [content/portfolio.js](content/portfolio.js).
 - `pendiente('...')` se muestra con un borde punteado. Sustitúyelo por tu dato real.
 - Para añadir un proyecto, duplica un bloque de `proyectos` y dale un `id` único, sin espacios ni acentos.
 - Cada proyecto tiene su propio enlace, por ejemplo `.../portfolio-Melissa-Manzano-website/#proyectos/vr-circuit`. Úsalo en tu CV.
-- Tu CV está en `public/documentos/cv-melissa-manzano-luna.pdf`. Para actualizarlo, reemplaza ese archivo con el mismo nombre.
+- Tu CV está en `public/documentos/cv-melissa-manzano-luna.pdf`. Para actualizarlo, reemplaza ese archivo con el mismo nombre. Al publicar, su enlace cambia solo para que los navegadores descarguen la versión nueva en lugar de la guardada; lo mismo pasa con las imágenes de evidencia.
 
 ## Subir evidencias
 
