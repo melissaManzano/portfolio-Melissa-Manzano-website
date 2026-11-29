@@ -70,8 +70,19 @@ function renderProject(project, index) {
   </article>`;
 }
 
+// Cuántos proyectos se listan en Inicio; el resto se ve en la pestaña Proyectos.
+const HOME_PROJECTS = 4;
+
+const evidenceCount = (project) => {
+  const ready = project.evidencias.filter((item) => item.src).length;
+  return ready === 1 ? '1 evidencia' : `${ready} evidencias`;
+};
+
 function renderHome({ perfil, proyectos }) {
   const [first, last] = perfil.nombre.split(' ');
+  const more = proyectos.length > HOME_PROJECTS
+    ? `<li class="home__more"><a href="#proyectos">Ver los ${proyectos.length} proyectos</a></li>`
+    : '';
   return `<section class="panel home is-active" id="inicio" aria-labelledby="titulo-inicio">
     <div class="home__intro">
       <h1 id="titulo-inicio" tabindex="-1">${esc(first)}<br>${esc(last)}</h1>
@@ -84,11 +95,12 @@ function renderHome({ perfil, proyectos }) {
     <div class="home__index">
       <h2>Carpeta de proyectos</h2>
       <ul>${proyectos
+        .slice(0, HOME_PROJECTS)
         .map(
           (project) =>
-            `<li><a href="#proyectos/${esc(project.id)}">${esc(project.nombre)}</a><span>${project.evidencias.filter((item) => item.src).length} de ${project.evidencias.length} evidencias</span></li>`,
+            `<li><a href="#proyectos/${esc(project.id)}">${esc(project.nombre)}</a><span>${evidenceCount(project)}</span></li>`,
         )
-        .join('')}</ul>
+        .join('')}${more}</ul>
     </div>
   </section>`;
 }

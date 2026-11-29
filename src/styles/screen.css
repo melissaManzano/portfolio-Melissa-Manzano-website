@@ -166,6 +166,7 @@ html:not(.js) .keys { position: sticky; bottom: 0; background: var(--color-paper
 .home__index ul { margin: 0.5em 0 0; padding: 0; list-style: none; }
 .home__index li { display: grid; padding: 0.55em 0; border-top: 1px solid color-mix(in oklab, var(--color-rule) 45%, transparent); }
 .home__index li span { color: var(--color-muted); font-size: 0.875em; }
+.home__index .home__more a { color: var(--color-accent); font-weight: 700; }
 
 /* ── Explorador de proyectos ────────────────────────────────────────────── */
 
