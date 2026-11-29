@@ -8,7 +8,7 @@ const screen = document.getElementById('screen');
 const panels = document.getElementById('main');
 const pathLabel = screen.querySelector('[data-path]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const SECTIONS = ['inicio', 'proyectos', 'sobre-mi', 'contacto'];
+const SECTIONS = ['inicio', 'proyectos', 'contacto'];
 
 // ── Navegación por secciones ──────────────────────────────────────────────
 

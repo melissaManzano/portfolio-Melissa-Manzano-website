@@ -118,7 +118,7 @@ h3 { line-height: 1.1; }
 
 .keys {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--color-rule);
 }
 .keys a {
@@ -238,26 +238,10 @@ html:not(.js) .project + .project { margin-top: 3em; }
 .files td { padding: 0.45em 1em 0.45em 0; border-top: 1px solid color-mix(in oklab, var(--color-rule) 45%, transparent); }
 .files video { width: 100%; margin-top: 0.5em; }
 
-/* ── Sobre mí ───────────────────────────────────────────────────────────── */
-
-.about { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 2em; overflow-y: auto; }
-.about__portrait {
-  display: grid;
-  place-items: center;
-  align-self: start;
-  aspect-ratio: 4 / 5;
-  padding: 1em;
-  background: var(--color-paper-2);
-}
-.about__portrait img { width: 100%; height: 100%; object-fit: cover; }
-.about__bio { margin-top: 0.75em; line-height: 1.4; max-width: 60ch; }
-.about h3 { margin-top: 1.4em; font-size: 1.4em; }
-.about .plain { margin: 0.6em 0 0; padding: 0; list-style: none; line-height: 1.6; }
-
 /* ── Contacto ───────────────────────────────────────────────────────────── */
 
 .contact { overflow-y: auto; }
-.contact h2 { max-width: 16ch; font-size: clamp(2.5rem, 7vw, 3.75em); line-height: 0.98; }
+.contact h2 { max-width: 24ch; font-size: clamp(2.5rem, 7vw, 3.75em); line-height: 0.98; }
 .contact__list { margin: 1.5em 0 0; max-width: 48em; }
 .contact__list > div {
   display: grid;
@@ -299,14 +283,13 @@ html:not(.js) .project + .project { margin-top: 3em; }
 /* ── Pantallas pequeñas ─────────────────────────────────────────────────── */
 
 @media (max-width: 760px) {
-  .home, .explorer, .about { grid-template-columns: minmax(0, 1fr); }
+  .home, .explorer { grid-template-columns: minmax(0, 1fr); }
   .js .panels > .home, .js .panels > .explorer { height: auto; }
   .home { align-items: start; }
   .explorer__list { padding: 1.25em 1.25em 0.75em; border-right: 0; border-bottom: 1px solid var(--color-rule); overflow: visible; }
   .explorer__detail { overflow: visible; padding-inline: 1.25em; }
   .panel { padding: 1.25em; }
   .explorer { padding: 0; }
-  .about__portrait { max-width: 13em; }
   .facts > div, .contact__list > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .keys kbd { display: none; }
   .keys a { justify-content: center; padding-inline: 0.25em; font-size: var(--text-sm); }

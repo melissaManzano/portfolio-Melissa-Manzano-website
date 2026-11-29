@@ -14,7 +14,8 @@ const text = (value) =>
   isPending(value) ? `<span class="fill">${esc(value.pendiente)}</span>` : esc(value);
 
 const external = (url) => /^https?:/.test(url);
-const linkAttrs = (url) => (external(url) ? ' target="_blank" rel="noopener"' : '');
+const linkAttrs = (url) =>
+  external(url) || url.endsWith('.pdf') ? ' target="_blank" rel="noopener"' : '';
 
 const TYPE_LABEL = { imagen: 'Imagen', pdf: 'PDF', video: 'Video', enlace: 'Enlace' };
 
@@ -109,33 +110,6 @@ function renderProjects({ proyectos }) {
   </section>`;
 }
 
-function renderAbout({ perfil, formacion, habilidades }) {
-  const portrait = perfil.foto.src
-    ? `<img src="${esc(perfil.foto.src)}" alt="${esc(perfil.foto.alt)}">`
-    : '<span class="fill">Tu fotografía, vertical, de al menos 800 × 1000 px</span>';
-  return `<section class="panel about" id="sobre-mi" aria-labelledby="titulo-sobre-mi" data-scroll>
-    <div class="about__portrait">${portrait}</div>
-    <div class="about__body">
-      <h2 id="titulo-sobre-mi" tabindex="-1">Sobre mí</h2>
-      <p class="about__bio">${text(perfil.sobreMi)}</p>
-      <h3>Formación</h3>
-      <ul class="plain">${formacion
-        .map(
-          (item) =>
-            `<li><strong>${text(item.titulo)}</strong><br>${text(item.lugar)}<br>${text(item.periodo)}</li>`,
-        )
-        .join('')}</ul>
-      <h3>Habilidades</h3>
-      <dl class="facts">${habilidades
-        .map(
-          (group) =>
-            `<div><dt>${esc(group.grupo)}</dt><dd>${group.lista.length ? esc(group.lista.join(', ')) : '<span class="fill">Por completar</span>'}</dd></div>`,
-        )
-        .join('')}</dl>
-    </div>
-  </section>`;
-}
-
 function renderContact({ contacto }) {
   const rows = contacto.medios.map((item) => {
     const value = item.url
@@ -152,7 +126,6 @@ function renderContact({ contacto }) {
 const NAV = [
   ['inicio', 'Inicio'],
   ['proyectos', 'Proyectos'],
-  ['sobre-mi', 'Sobre mí'],
   ['contacto', 'Contacto'],
 ];
 
@@ -163,7 +136,6 @@ export function renderScreen(data) {
     <main class="panels" id="main">
       ${renderHome(data)}
       ${renderProjects(data)}
-      ${renderAbout(data)}
       ${renderContact(data)}
     </main>
     <nav class="keys" aria-label="Secciones">

@@ -1,0 +1,10 @@
+# Archivos de evidencia: Git no debe modificar sus bytes.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.webm binary
+*.mov binary
