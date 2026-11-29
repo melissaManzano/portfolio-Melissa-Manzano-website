@@ -15,7 +15,8 @@ const pendiente = (texto) => ({ pendiente: texto });
 export default {
   perfil: {
     nombre: 'Melissa Manzano',
-    resumen: 'Estudiante de Ingeniería en TIC, en busca de residencia profesional.',
+    resumen:
+      'Estudiante de Ingeniería en Tecnologías de la Información y Comunicaciones, en busca de residencia profesional.',
   },
 
   // Tipos de evidencia: 'imagen', 'pdf', 'video' y 'enlace'.
